@@ -1,3 +1,4 @@
+```mermaid
 erDiagram
     EMPLEADO ||--o{ EXCUSA : registra
     EMPLEADO ||--o{ PRONTUARIO : recibe
@@ -28,3 +29,4 @@ erDiagram
         varchar motivo
         bigint empleado_id FK
     }
+```
