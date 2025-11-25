@@ -1,1 +1,30 @@
-<img width="692" height="661" alt="Diagrama - casos de uso" src="https://github.com/user-attachments/assets/de2eca9e-7bfb-470d-91fc-bce5c6d0134c" />
+erDiagram
+    EMPLEADO ||--o{ EXCUSA : registra
+    EMPLEADO ||--o{ PRONTUARIO : recibe
+    EXCUSA {
+        bigint id PK
+        varchar descripcion
+        varchar estado
+        date fecha_registro
+        varchar tipo
+        varchar encargado_aprobador
+        bigint empleado_id FK
+    }
+    EMPLEADO {
+        bigint id PK
+        varchar email
+        varchar legajo
+        varchar nombre
+    }
+    ENCARGADO {
+        bigint id PK
+        varchar modo
+        varchar nombre_cargo
+        int orden_prioridad
+    }
+    PRONTUARIO {
+        bigint id PK
+        datetime fecha_creacion
+        varchar motivo
+        bigint empleado_id FK
+    }
