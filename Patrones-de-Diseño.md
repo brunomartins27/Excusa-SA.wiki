@@ -1,4 +1,4 @@
-El patron de Github está asi: # 🏗️ Justificación de Patrones de Diseño
+# 🏗️ Justificación de Patrones de Diseño
 
 En el desarrollo del sistema "Excusas S.A." se han aplicado diversos patrones de diseño y principios de ingeniería de software para garantizar un código limpio, escalable y testeable.
 
@@ -33,4 +33,26 @@ En el desarrollo del sistema "Excusas S.A." se han aplicado diversos patrones de
 * **I (Interface Segregation):** Uso de interfaces pequeñas y específicas (como `NotificationService`).
 * **D (Dependency Inversion):** El servicio depende de la abstracción `NotificationService`, no de una implementación concreta de envío de emails.
 
-Puede completar para seguir el mismo patrón y poner los nuevos?
+## 7. Singleton (Patrón Creacional)
+
+* **Dónde se aplica: En todas las clases gestionadas por Spring Boot (ExcusaService, ExcusaController, ProntuarioService, Repository, etc.).
+* **Justificación: Es ineficiente crear una nueva instancia de un servicio o controlador cada vez que llega una petición HTTP. Se requiere una gestión centralizada de los componentes.
+* **Implementación: El contenedor de Inversión de Control (IoC) de Spring crea y mantiene una única instancia (Bean) de cada componente en memoria durante todo el ciclo de vida de la aplicación, inyectándola donde sea necesaria.
+
+## 8. MVC (Model-View-Controller) - Adaptado a REST
+
+* **Donde se aplica: En la arquitectura global del proyecto (com.excusas.api).
+* **Justificación: Para mantener una separación clara de responsabilidades entre la interfaz de comunicación (API), la lógica de negocio y los datos.
+
+Implementación:
+
+* **Controller (ExcusaController): Actúa como el punto de entrada, manejando las peticiones HTTP y la validación de entrada.
+* **Model (Excusa, Empleado): Representa los datos y el estado del negocio.
+* **View (JSON): En una API REST, la "vista" es la representación serializada en JSON que se devuelve al cliente (DTOs).
+
+# 9. Facade (Fachada - Patrón Estructural)
+
+* **Dónde se aplica: En la clase ExcusaService.
+* **Justificación: El controlador no debe conocer la complejidad interna de cómo se procesa una excusa (si hay que enviar emails, guardar en base de datos, llamar a la cadena de responsabilidad o generar prontuarios).
+
+Implementación: ExcusaService actúa como una fachada que oculta la complejidad de los subsistemas. El controlador solo invoca el método registrarExcusa(), y el servicio se encarga de orquestar las llamadas a NotificationService, ProntuarioService, ExcusaRepository y la cadena de Encargados de manera transparente.
