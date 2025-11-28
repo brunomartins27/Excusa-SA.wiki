@@ -1,4 +1,4 @@
-# 🏗️ Justificación de Patrones de Diseño
+El patron de Github está asi: # 🏗️ Justificación de Patrones de Diseño
 
 En el desarrollo del sistema "Excusas S.A." se han aplicado diversos patrones de diseño y principios de ingeniería de software para garantizar un código limpio, escalable y testeable.
 
@@ -32,3 +32,5 @@ En el desarrollo del sistema "Excusas S.A." se han aplicado diversos patrones de
 * **O (Open/Closed):** El sistema permite agregar nuevos tipos de encargados o motivos (Enums/Base de Datos) sin reescribir la lógica del motor de procesamiento.
 * **I (Interface Segregation):** Uso de interfaces pequeñas y específicas (como `NotificationService`).
 * **D (Dependency Inversion):** El servicio depende de la abstracción `NotificationService`, no de una implementación concreta de envío de emails.
+
+Puede completar para seguir el mismo patrón y poner los nuevos?
