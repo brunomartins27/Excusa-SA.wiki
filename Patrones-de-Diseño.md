@@ -41,8 +41,8 @@ En el desarrollo del sistema "Excusas S.A." se han aplicado diversos patrones de
 
 ## 8. MVC (Model-View-Controller) - Adaptado a REST
 
-* **Donde se aplica: En la arquitectura global del proyecto (com.excusas.api).
-* **Justificación: Para mantener una separación clara de responsabilidades entre la interfaz de comunicación (API), la lógica de negocio y los datos.
+* Donde se aplica: En la arquitectura global del proyecto (com.excusas.api).
+* Justificación: Para mantener una separación clara de responsabilidades entre la interfaz de comunicación (API), la lógica de negocio y los datos.
 
 Implementación:
 
